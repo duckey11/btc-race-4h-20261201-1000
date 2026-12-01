@@ -4,8 +4,9 @@
 // other entry): 1-minute cbBTC/USDC returns are close to a random walk
 // (sd ~7.5 bps, lag-1 autocorrelation ~0.1) with a small upward drift,
 // while a full-size round trip costs ~26-38 bps in fee + slippage +
-// impact. So the bot stays almost fully invested in $100 slices (small
-// size keeps price impact near ~1 bp), builds the position by
+// impact. So the bot stays almost fully invested in $125 slices (a slice
+// is always worth well above the $100 minimum sell notional, so single
+// slices can be sold; a $100 slice would sit just under it after costs),
 // dip-preferring dollar-cost averaging, and keeps the trade count above
 // the 20-trade guardrail with a cheap unconditional "refresh" (sell the
 // oldest slice, re-buy it a couple of bars later). No per-slice take
@@ -25,11 +26,11 @@ const SYMBOL = "CBBTC";
 const BPS = 10_000n;
 
 // --- strategy constants (integers only) ---
-const SLICE_QUOTE = 100_000_000n; // 100 USDC in micro units (1 USDC = 1e6)
-const MAX_SLICES = 10;
+const SLICE_QUOTE = 125_000_000n; // 125 USDC in micro units (1 USDC = 1e6)
+const MAX_SLICES = 8;
 const HISTORY_BARS = 20; // bars of history needed before trading
 const BUILD_GAP_BARS = 4; // DCA: buy a slice at most this often
-const REFRESH_GAP_BARS = 22; // sell the oldest slice if idle this long
+const REFRESH_GAP_BARS = 20; // sell the oldest slice if idle this long
 const COOLDOWN_BARS = 2; // bars to wait after any order
 const STOP_COOLDOWN_BARS = 5; // bars to wait after the emergency stop
 const DIP_BPS = -10; // buy-the-dip: close this far below EMA20 (bps)
