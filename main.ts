@@ -260,7 +260,7 @@ function main(): void {
         cooldownUntil = seq + COOLDOWN_BARS;
       }
       if (orders.length === 0 && slices.length < MAX_SLICES && seq >= cooldownUntil) {
-        // Build the position: buy a $100 slice, preferring dips below
+        // Build the position: buy a $125 slice, preferring dips below
         // EMA20, otherwise dollar-cost averaging every few bars.
         const dipBps = ((c - e) * BPS) / e;
         const dipBuy = dipBps <= BigInt(DIP_BPS) && rsi100() <= BigInt(RSI_MAX);
